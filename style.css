@@ -1,0 +1,74 @@
+/* Reset and full screen setup */
+html, body {
+  margin: 0; padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #1e3c72, #2a522a, #0f2027, #203a43);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: white;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#wrapper {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  /* Centering the circle-menu inside */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle-menu {
+  position: relative;  /* relative for absolute menu-items */
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+}
+
+/* Menu Items - center at circle-menu center, then rotate and translate */
+.menu-item {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.69);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s ease;
+
+  top: 50%;
+  left: 50%;
+
+  /* Fix: explicitly set transform-origin */
+  transform-origin: center center;
+
+  transform:
+    rotate(calc(360deg / 7 * var(--i)))   /* position angle */
+    translate(120px)                       /* move outward */
+    rotate(calc(-360deg / 7 * var(--i)))  /* counter rotate to keep upright */
+    translate(-50%, -50%);                 /* center button box */
+}
+
+
+.menu-item:hover {
+  background: #0af;
+}
